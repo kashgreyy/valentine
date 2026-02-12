@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Will You Be My Valentine? ❤️</title>
+  <style>
+    :root{
+      --red:#e11d48;
+      --red2:#fb7185;
+      --bg:#fff5f7;
+      --white:#ffffff;
+      --text:#111827;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top, #fff 0%, var(--bg) 45%, #ffe4e6 100%);
+      color:var(--text);
+      min-height:100svh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+    .card{
+      width:min(520px, 100%);
+      background: rgba(255,255,255,0.9);
+      border: 2px solid #fecdd3;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(225, 29, 72, 0.18);
+      overflow:hidden;
+    }
+    .top{
+      padding:28px 22px 10px;
+      text-align:center;
+    }
+    h1{
+      margin:0;
+      font-size: clamp(26px, 5.5vw, 40px);
+      line-height:1.1;
+      color: var(--red);
+    }
+    .sub{
+      margin:10px auto 0;
+      max-width: 44ch;
+      font-size: 15px;
+      color:#6b7280;
+    }
+    .hearts{
+      display:flex;
+      justify-content:center;
+      gap:6px;
+      margin-top:14px;
+      opacity:.9;
+      user-select:none;
+    }
+    .hearts span{filter: drop-shadow(0 6px 10px rgba(225,29,72,.15))}
+    .content{
+      padding: 18px 22px 26px;
+      text-align:center;
+    }
+
+   .buttons{
+  margin-top:22px;
+  display:flex;
+  gap:14px;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  min-height: 120px;          /* 👈 reserves space for growing Yes button */
+}
+
+.note{
+  margin-top:18px;
+  font-size:13px;
+  color:#9ca3af;
+  min-height: 24px;
+}
+
+    button{
+      border:none;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor:pointer;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .yes{
+      background: linear-gradient(180deg, var(--red2), var(--red));
+      color:white;
+      box-shadow: 0 14px 30px rgba(225,29,72,.28);
+      transform: scale(var(--yesScale, 1));
+    }
+    .yes:active{ transform: scale(calc(var(--yesScale, 1) * 0.98)); }
+    .no{
+      background:#fff;
+      color: var(--red);
+      border: 2px solid #fecdd3;
+    }
+    .no:hover{ box-shadow: 0 10px 24px rgba(225,29,72,.12); }
+
+    .note{
+      margin-top:14px;
+      font-size:13px;
+      color:#9ca3af;
+      min-height: 18px;
+    }
+
+    /* Success screen */
+    .hidden{display:none}
+    .success{
+      padding: 22px;
+      text-align:center;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:999px;
+      background:#fff0f3;
+      border:1px solid #fecdd3;
+      color: var(--red);
+      font-weight:800;
+      margin-bottom:14px;
+    }
+    .msg{
+      margin: 10px auto 0;
+      max-width: 52ch;
+      font-size: 16px;
+      line-height: 1.6;
+      color:#374151;
+      white-space: pre-wrap;
+    }
+    .gallery{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:10px;
+    }
+    .ph{
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      border: 2px dashed #fecdd3;
+      background: linear-gradient(180deg, #fff, #fff5f7);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#9ca3af;
+      font-weight:700;
+      overflow:hidden;
+    }
+    .ph img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    .footer{
+      padding: 16px 22px 22px;
+      text-align:center;
+      color:#9ca3af;
+      font-size:12px;
+    }
+
+    /* small screens */
+    @media (max-width: 380px){
+      .gallery{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- ASK SCREEN -->
+    <div id="askScreen">
+      <div class="top">
+        <h1>Will you be my Valentine? ❤️</h1>
+        <p class="sub">I have a tiny question… and a big heart full of love for you.</p>
+        <div class="hearts" aria-hidden="true">
+          <span>💗</span><span>💖</span><span>💘</span><span>💓</span><span>💞</span>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="buttons">
+          <button class="yes" id="yesBtn">Yes 💘</button>
+          <button class="no" id="noBtn">No 🙈</button>
+        </div>
+        <div class="note" id="note"></div>
+      </div>
+    </div>
+
+    <!-- SUCCESS SCREEN -->
+    <div id="successScreen" class="hidden">
+      <div class="success">
+        <div class="badge">YAY! YOU SAID YES 💞</div>
+        <h1 style="margin:0; color:#e11d48; font-size: clamp(24px, 5vw, 34px);">
+          Happy Promise Day ❤️
+        </h1>
+        <p class="msg" id="heartMsg"></p>
+
+        <div class="gallery" id="gallery">
+          <!-- Add your images below (see instructions) -->
+          <div class="ph"><img src="love1.jpeg" alt="Us 1"></div>
+           <div class="ph"><img src="love2.jpeg" alt="Us 2"></div>
+        </div>
+      </div>
+      <div class="footer">Made with love 💌</div>
+    </div>
+  </div>
+
+  <script>
+    // ✅ Customize these:
+    const HEARTFELT_MESSAGE =
+`Chamini Baby,
+
+I’ve been holding you dearly in my heart, I love you. ❤️
+
+You make my days feel lighter, my mood feel softer, and my heart feel safe.
+Even in the small moments, you somehow become my favorite part of the day.
+
+Thank you for choosing me.
+I promise to love you gently, be proud of you loudly, and stay with you through everything:the good days, the messy days, and the in-between days.
+
+Thank you for being my Valentine, my love.
+Now come here… I want my hug and my kiss 😚💞`;;
+
+    // Optional: funny lines when he presses "No"
+    const NO_LINES = [
+      "Aiyo don’t do me like that 😭",
+      "Are you sure…? 🥺",
+      "I’ll be extra sweet, promise 🍓",
+      "Okay but… I’m literally your Valentine 😤❤️",
+      "Last chance before the Yes button becomes huge 😌",
+      "NO is not an option 😭💘"
+    ];
+
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const note = document.getElementById("note");
+
+    const askScreen = document.getElementById("askScreen");
+    const successScreen = document.getElementById("successScreen");
+    const heartMsg = document.getElementById("heartMsg");
+
+    let yesScale = 1;
+    let noCount = 0;
+
+    function setYesScale(scale){
+      yesScale = Math.min(scale, 4.2); // cap so it doesn't go insane
+      yesBtn.style.setProperty("--yesScale", yesScale.toFixed(2));
+    }
+
+    noBtn.addEventListener("click", () => {
+      noCount++;
+
+      // Make YES bigger each time
+      setYesScale(1 + noCount * 0.35);
+
+      // Add playful message
+      const line = NO_LINES[(noCount - 1) % NO_LINES.length];
+      note.textContent = line;
+
+      // Tiny shake on "No"
+      noBtn.animate(
+        [
+          { transform: "translateX(0px)" },
+          { transform: "translateX(-6px)" },
+          { transform: "translateX(6px)" },
+          { transform: "translateX(0px)" }
+        ],
+        { duration: 250, iterations: 1 }
+      );
+    });
+
+    yesBtn.addEventListener("click", () => {
+      heartMsg.textContent = HEARTFELT_MESSAGE;
+
+      // Switch screens
+      askScreen.classList.add("hidden");
+      successScreen.classList.remove("hidden");
+
+      // Confetti-ish hearts (simple)
+      for(let i=0;i<14;i++){
+        const s = document.createElement("span");
+        s.textContent = ["💗","💖","💘","💞","💓"][i % 5];
+        s.style.position = "fixed";
+        s.style.left = Math.random()*100 + "vw";
+        s.style.top = "-20px";
+        s.style.fontSize = (16 + Math.random()*18) + "px";
+        s.style.pointerEvents = "none";
+        s.style.filter = "drop-shadow(0 10px 15px rgba(225,29,72,.18))";
+        document.body.appendChild(s);
+
+        const fall = s.animate(
+          [
+            { transform: "translateY(0) rotate(0deg)", opacity: 1 },
+            { transform: `translateY(${110 + Math.random()*30}vh) rotate(${Math.random()*240-120}deg)`, opacity: 0.2 }
+          ],
+          { duration: 1400 + Math.random()*900, easing: "ease-in" }
+        );
+        fall.onfinish = () => s.remove();
+      }
+    });
+
+    // Start scale
+    setYesScale(1);
+  </script>
+</body>
+</html>
